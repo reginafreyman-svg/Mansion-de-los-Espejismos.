@@ -1,0 +1,6 @@
+{
+  "name": "La mansión de los espejismos",
+  "description": "Juego educativo de misterio y escape para estudiantes universitarios sobre formas de pensamiento, sesgos cognitivos y agencia humana frente a la inteligencia artificial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
