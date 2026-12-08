@@ -15,25 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Restaurar estructura original del proyecto
-        shell: bash
+      - name: Preparar Mansión 2.8
         run: |
-          set -euo pipefail
-          mkdir -p src/components/puzzles src/utils src/data src/types src/assets/images docs
-          mv main.tsx index.css App.tsx src/
-          mv DocumentWindowModal.tsx PixelIcons.tsx TeacherSummaryModal.tsx RoomExplorer.tsx MissionOutcomeModals.tsx IntroScreen.tsx ModalWindow.tsx UnmaskedCardsModal.tsx SpecialistDialogueModal.tsx TopBar.tsx ArchiveModal.tsx MansionMapModal.tsx HowToPlayModal.tsx src/components/
-          mv EarlyPuzzles.tsx PuzzleWindowModal.tsx MidLatePuzzles.tsx CoreConsolePuzzle.tsx src/components/puzzles/
-          mv gameEngine.ts sound.ts src/utils/
-          mv riemannCaseData.ts src/data/
-          mv game.ts src/types/
-          mv portrait_*.jpg room_scene_*.jpg mansion_intro_facade_*.jpg src/assets/images/
-          mv detective-logic.md puzzle-flow.md docs/
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - run: npm run lint
-      - run: npm run build
+          mkdir -p dist
+          cp mansion-espejismos-2.8.html dist/index.html
+          test -s dist/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
